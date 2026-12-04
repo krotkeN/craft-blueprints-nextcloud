@@ -23,6 +23,8 @@ class subinfo(info.infoclass):
         self.targetDigests["libp11-0.4.17"] = (["bbd86cdadd0493304be85c01a8604988c8f6c3fff8a902aa3f542a924699c080"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["libp11-0.4.20"] = (["a125e0310ff10c189fc1b32a9652101486ea94a6b07c677a30e90e3638d2db48"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["libp11-0.4.21"] = (["efdb523aef8613d447e6a2d38227d4b389866f4bcf4b503130acd7f759490847"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["libp11-0.4.21"] = [("libp11-arm64.diff", 1)]
+        self.patchLevel["libp11-0.4.21"] = 1
 
         self.description = "A library to handle PKCS#11 cryptographic modules"
         self.defaultTarget = "libp11-0.4.21"
@@ -42,7 +44,9 @@ class PackageMake(MakeFilePackageBase):
         self.subinfo.options.make.makeProgram = f"nmake.exe"
         self.subinfo.options.make.args += f"/f Makefile.mak OPENSSL_DIR=" + str(CraftCore.standardDirs.craftRoot())
         if CraftCore.compiler.architecture == CraftCompiler.Architecture.x86_64:
-             self.subinfo.options.make.args += f" BUILD_FOR=WIN64"
+            self.subinfo.options.make.args += " BUILD_FOR=WIN64"
+        elif CraftCore.compiler.architecture == CraftCompiler.Architecture.arm64:
+            self.subinfo.options.make.args += " BUILD_FOR=WINARM64"
 
     def install(self):
         pkgConfigDir = os.path.join(self.installDir(), "lib", "pkgconfig")
