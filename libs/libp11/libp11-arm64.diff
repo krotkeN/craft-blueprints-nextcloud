@@ -1,0 +1,17 @@
+diff --git a/make.rules.mak b/make.rules.mak
+--- a/make.rules.mak
++++ b/make.rules.mak
+@@ -10,8 +10,13 @@
+ !IF "$(BUILD_FOR)" == "WIN64"
+ MACHINE = /MACHINE:X64
+ !IF "$(OPENSSL_DIR)" == ""
+ OPENSSL_DIR = C:\OpenSSL-Win64
+ !ENDIF
++!ELSEIF "$(BUILD_FOR)" == "WINARM64"
++MACHINE = /MACHINE:ARM64
++!IF "$(OPENSSL_DIR)" == ""
++OPENSSL_DIR = C:\OpenSSL-Win64
++!ENDIF
+ !ELSE
+ MACHINE = /MACHINE:X86
+ !IF "$(OPENSSL_DIR)" == ""
